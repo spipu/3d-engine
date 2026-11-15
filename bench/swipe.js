@@ -33,9 +33,13 @@ class SwipeBench {
         this._slide(2, [[100, 200], [100 - (5 * 24), 200]], true);
         this._equal('5 thresholds to the left in small steps: one gesture', this._drain(swipe), 'left');
         this._slide(3, [[100, 200], [70, 200], [70, 170]]);
-        this._equal('left then up with the same finger: two gestures', this._drain(swipe), 'left,up');
+        this._equal('left then up with the same finger: one gesture, the first', this._drain(swipe), 'left');
         this._slide(4, [[100, 200], [70, 200], [100, 200]]);
-        this._equal('left then back right: two gestures', this._drain(swipe), 'left,right');
+        this._equal('left then back right: one gesture, the first', this._drain(swipe), 'left');
+        this._slide(17, [[100, 200], [118, 176]]);
+        this._equal('a crooked slide up (18 right, 24 up): up only', this._drain(swipe), 'up');
+        this._slide(18, [[100, 200], [110, 170], [160, 150]], true);
+        this._equal('up ending in a thumb\'s arc to the right: up only', this._drain(swipe), 'up');
         this._slide(5, [[100, 200], [100, 240]]);
         this._equal('down', this._drain(swipe), 'down');
 

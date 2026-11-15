@@ -35,7 +35,7 @@ node bench/swipe.js
 - `bootstrap.js` — every file served is declared in `js/libBootstrap.json`, every declared file exists once, each class after the class it extends.
 - `animation.js` — the skeletal animation primitives against known results (interpolations, rotation convention, joints, events, speed jumps, cross-fade, root motion, skinning, objects taken and laid over a transition, animated and static glTF reading, allocations by frame); all must come out `ok`.
 - `bloom.js` — the WebGL renderer driven by a recording fake WebGL context: without bloom nothing changes, with bloom its framebuffers, passes and restored GL state.
-- `swipe.js` — the swipe gestures of the PWA core against fake touch events: threshold, one gesture per slide, a change of direction, several fingers, cancel, queue.
+- `swipe.js` — the swipe gestures of the PWA core against fake touch events: threshold, one gesture per touch along the larger component (no diagonal, a crooked or curving slide stays one gesture), several fingers, cancel, queue.
 
 ## The Spipu3D engine
 
