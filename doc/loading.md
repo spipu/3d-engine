@@ -18,7 +18,7 @@ Everything a scene uses goes through the global `loader` (one `Loader` object), 
 - `get(id)`, `getAll()`, `getByCode(code)` throw while loading; `getByCode` throws on an unknown code, `idByCode(code)` returns `null`.
 - Textures: an `ImageData`.
 - Objects: `{textures?, points, faces, tint?}`, a texture entry being a URL or a loaded texture id; `loadBillboardFromData(code, data)` adds a billboard.
-- Instances: the data of `Instance.populate` (`object` is a loader id or a URL); a `data.code` is registered as a code too.
+- Instances: the data of `Instance.populate` (`object` is a loader id or a URL); a `data.code` is registered as a code too, and replaces the code given to `loadFromData`; without one, the instance keeps that code.
 - Interactions: `loadFromData(interaction)` takes one built `AbstractInteraction`; by URL, the script must call `loader.interactions().register(interaction)`.
 - World: `load(url)` reads a JSON (user, background, sky, lights, `map`, `instances`, `interactions`) and loads the map as code `map`; `loadFromData(definition)` needs the map (code `map`), instances and interactions already loaded. `get()` returns the `World`.
 - glTF models: a `.gltf` and the single `.bin` next to it, or `{gltf, binary}` in `loadFromData` (see [Models](./models.md)).
