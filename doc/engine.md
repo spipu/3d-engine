@@ -26,10 +26,10 @@ engine.drawFinish();
 ```
 
 ## Light and shading
-- `setLightAmbient([r, g, b])` and `addLight(new Light(color, range, position))`; a light fades to 0 at `range` and reads its `position` array at each `lightsCalculatePosition()`; `initFromWorld(world)` takes the world background, sky, ambient light and lights.
+- `setLightAmbient([r, g, b])` and `addLight(new Light(color, range, position))`; a light fades to 0 at `range` (0: no fade) and reads its `position` array at each `lightsCalculatePosition()`; `initFromWorld(world)` takes the world background, sky, ambient light and lights.
 - `setDepthShading({visibility, visibilityMax, shadeBase, shadeScale, rampCount, strength})` darkens by view depth (webgl and full), `null` turns it off.
 - `setLightOverride(0..1)` is a scene-wide light floor that also skips depth shading; `setLightBoost(0..1)` adds light to every non-fullbright face (brief flashes); both webgl and full.
-- Per instance: `instance.setRenderLight(factor)` multiplies the light of one instance, so instances sharing an object can be lit differently.
+- Per instance: `instance.setRenderLight(factor)` multiplies the light of one instance (not in `fast`, which draws no light), so instances sharing an object can be lit differently.
 
 ## Bloom
 - WebGL only: `setBloom({})` gives the faces marked `glow` a halo of their colour, their core going towards white, the scene anti-aliased by FXAA; `setBloom(null)` turns it off and nothing is drawn twice.

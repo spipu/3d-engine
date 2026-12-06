@@ -8,7 +8,7 @@ The engine reads models from glTF 2.0 files: a static model (`StaticModel`, a me
 
 - `loader.staticModels().loadByCode(code, url)` or `loader.animatedModels().loadByCode(code, url)` reads the `.gltf`, then the single `.bin` it names, in the same folder.
 - `loadFromData(code, {gltf, binary})` takes the `.gltf` JSON and the `.bin` content (`ArrayBuffer`) already in memory; after the loader callback, `getByCode(code)` returns the model.
-- Refused with an error naming the cause: another glTF version than 2, a buffer count other than one, extensions, cameras, textures, images, or a material with a texture.
+- Refused with an error naming the cause: another glTF version than 2, a buffer count other than one, `extensionsUsed` or `extensionsRequired`, cameras, textures, images, a material with a texture, a primitive without a material, morph targets, sparse accessors, an attribute other than `POSITION`, `JOINTS_0`, `WEIGHTS_0`, `NORMAL`, `TEXCOORD_0`, integer data that is not normalized.
 - Static subset: exactly one mesh in triangles, no skin, and neither the node of the mesh nor any node above it may move it. Animated subset: exactly one skin and one skinned mesh, in triangles too.
 - glTF is right-handed and the engine left-handed: x is negated on reading, and triangles turn the other way.
 

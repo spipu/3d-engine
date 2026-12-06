@@ -22,7 +22,7 @@ An interaction is an object that reacts when an instance's trigger fires, such a
 ## Attaching to instances
 
 - Register it: `loader.interactions().loadFromData(interaction)` for an object built in memory, or, for a world loaded from its URL, list script URLs in its `interactions` array; such a script calls `loader.interactions().register(interaction)`.
-- An instance names it in its data with `interaction: code`, plus `trigger` (`'action'`, `'proximity'` or `'always'`) and `interactionRadius`.
+- An instance names it in its data with `interaction: code`, plus `trigger` (`'action'`, `'proximity'` or `'always'`) and, for the first two, `interactionRadius`.
 - `interactionShape`: `'sphere'` (default), `'planar'` (height ignored) or `'cylinder'` with `interactionReachBelow` / `interactionReachAbove`.
 - `world.update()` checks each instance for each user: `'action'` needs the user in range with `UserCommand.ACTION` pressed, `'proximity'` only in range. When the instance starts, its interaction's `triggered()` runs; every interaction then gets `update(dt)`.
 - `instance.addTriggerCondition((user) => bool)` adds a check to proximity and action triggers (a door that wants a key).

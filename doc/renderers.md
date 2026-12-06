@@ -35,7 +35,7 @@ function switchRenderer(code) {
 - `fast`: wireframe with no lighting: near-white faces at 0.7 alpha with dark edges (`#222222`), canvas 2D paths only.
 - `flat` and `fast` draw on a fixed grey backdrop (`#666666`) and get no sky; `clearDepth()` paints what is queued so far.
 - `Object3d.setRenderTint([r, g, b])` gives a whole object one colour in `flat` and `fast` (in place of the face colour, or of the texture average colour); in `fast` the edges get that colour darkened.
-- Whatever the renderer, `displayWorld` frustum-culls the instances first (see [Engine](./engine.md)), `drawInstance` alone does not; every renderer draws screen sprites with `drawScreenSprite(engine, texId, x, y, w, h, light, alpha = 1)`.
+- Whatever the renderer, `displayWorld` frustum-culls the instances first (see [Engine](./engine.md)), `drawInstance` alone does not; every renderer draws screen sprites with `drawScreenSprite(engine, texId, x, y, w, h, light, alpha = 1)` (`x`, `y`, `w`, `h` in fractions of the screen, `light` and `alpha` from 0 to 1).
 
 ## Files
 | File | Role |

@@ -9,7 +9,7 @@
 - A session builds one link per peer from a factory. `() => new NetPeerLink()` gives one RTCPeerConnection with one reliable, ordered data channel. `() => new NetLoopbackLink()` links two tabs over a BroadcastChannel, for tests without a camera.
 - Main: `new NetHostSession(appBootstrap.getVersion(), linkFactory)` with the callbacks `setOnPeerOpen((peer) => …)`, `setOnPeerControl((peer, message) => …)`, `setOnPeerBinary((peer, buffer) => …)` and `setOnPeerLost((peer, reason, error) => …)`. Then `getPeers()`, `broadcastControl(message)`, `broadcastBinary(buffer)`, `remove(peer)`, `close()`.
 - Sub: `new NetGuestSession(version, linkFactory)` with the callbacks `setOnOpen(() => …)`, `setOnControl((message) => …)`, `setOnBinary((buffer) => …)` and `setOnLost((reason, error) => …)`. Then `sendControl(message)`, `sendBinary(buffer)`, `getHost()`, `close()`.
-- `NetPeer`: `getId()`, `getPayload()`, `isOpen()`, `getPing()` (average in ms, null before the first answer), `getLink()`, `reportInvalid(error)`, `setLivenessSuspended(bool)`.
+- `NetPeer`: `getId()`, `getPayload()`, `isOpen()`, `whenOpen()` (a promise), `getPing()` (average in ms, null before the first answer), `getLink()`, `reportInvalid(error)`, `setLivenessSuspended(bool)`.
 - A control message is a JSON object with a `type`. A binary message is an ArrayBuffer whose first byte is its type (never `0xFF`, kept for chunks). It is split above 16 KiB and rebuilt on arrival. A ping runs every second. After 5 s without receiving anything, the link counts as lost. Lost reasons: `closed`, `failed`, `timeout`, `invalid`. Calling `close()` or `remove()` yourself sends no lost event.
 
 ## Pairing
@@ -29,7 +29,7 @@ host.broadcastBinary(new NetByteWriter().u8(1).u32(turn).f32(x).toBytes().buffer
 
 ## Bytes, errors, reachability
 
-- `NetByteWriter`: `u8`, `u16`, `u32`, `f32` (little-endian), `bytes(source)`, `ascii(text)` (255 characters max), `toBytes()` (a `Uint8Array` copy). `NetByteReader(buffer)` has the same reads plus `rest()`, `remaining()`, `isAtEnd()`. Reading past the end throws.
+- `NetByteWriter`: `u8`, `u16`, `u32`, `f32` (little-endian), `bytes(source)`, `ascii(text)` (ASCII only, 255 characters max), `toBytes()` (a `Uint8Array` copy). `NetByteReader(buffer)` has the same reads plus `rest()`, `remaining()`, `isAtEnd()`. Reading past the end throws.
 - If bytes are left over, call `peer.reportInvalid(new NetError(NetError.INVALID_MESSAGE, '…'))`. `NetError` has `getCode()` (compare with `NetError.LINK_LOST`, `NetError.CONNECT_TIMEOUT`, `NetError.UNREACHABLE`, `NetError.CANCELLED`…) and `getDetail()`, the network verdict when a link could not open.
 - `NetReachability.verdict(link.getLocalCandidates(), link.getRemoteCandidates())` returns `same-network`, `internet`, `unreachable` or `unknown`.
 
@@ -37,7 +37,7 @@ host.broadcastBinary(new NetByteWriter().u8(1).u32(turn).f32(x).toBytes().buffer
 
 - `new NetGameMainSession({links: new NetGameLinks(), nickname, capacity, mode, options, colors})` keeps a `NetLobby`: `addPlayer(view)`, `start()`, `setMode(mode, options)`, `remove(peerId, reason = END_REMOVED)`, `stop(reason = END_STOPPED)`. `new NetGameSubSession(links, nickname)`: `join(view)`, `leave()`, `dispose()`, `setOnEnd(cb)`.
 - `NetGameProtocol` lists the message types and `END_*` reasons. `new NetGameAvailability(links, canRender).unavailableReason()` resolves to `webgl`, `camera` or null. Menus: `AppMenuPairingModal` (`openForMain(session)`, `openForSub(session, onPaired, onFailed)`) and `AppMenuLobbyModal` (`openMain(session, actions)`, `openSub(session, actions)`).
-- Turn cycle: `mainSession.setCycle(new NetTurnCycle(mainSession, codec))`, then `levelStarted(level, states)` on the cycle. Each frame, once `isTurnReady(now)` is true: `commands()` (a Map by player id), simulate the turn, then `sendState(now)`. An awaited sub whose command is missing for 5 s is removed with `END_TIMEOUT`.
+- Turn cycle: `mainSession.setCycle(new NetTurnCycle(mainSession, codec))`, then `levelStarted(level, states)` on the cycle. Each frame, once `isTurnReady(now)` is true: `commands()` (a Map by player id), simulate the turn, then `sendState(now)`. `END_TIMEOUT` removes an awaited sub whose command is missing for 5 s, a sub away for over 60 s, and one that holds the level start (`setHoldsLevelStart(true)`) for over 60 s.
 
 ## Files
 

@@ -25,7 +25,7 @@ screen.update();
 
 - Override `init(container)` (call `super.init(container)`) to build your elements, `update()` to refresh them, `setVisible(visible)` to show or hide your root element.
 - Ready for subclasses: `this._engine`, `this._user`, `this._inputs`, `this._ratio`, `this._container`.
-- `_applyScreenFlash()` paints the container background with `_computeScreenTint()`, and does nothing without a user. Default tint: red 0.5 when dead, red when hurt (`getEnergyFlash()`, up to 0.6), gold on pickup (`getPickupFlash()`, up to 0.35). Override `_computeScreenTint()` to return a CSS colour or null.
+- `_applyScreenFlash()` paints the container background with `_computeScreenTint()`, and does nothing without a user or before `init()`. Default tint: red 0.5 when dead, red when hurt (`getEnergyFlash()`, up to 0.6), gold on pickup (`getPickupFlash()`, up to 0.35). Override `_computeScreenTint()` to return a CSS colour or null.
 - `AbstractHud.rgba([r, g, b], alpha)` builds a CSS colour; `AbstractHud.addBlend(blend, rgb, alpha)` mixes one tint into an `[r, g, b, a]` array in place.
 
 ## HudDebug

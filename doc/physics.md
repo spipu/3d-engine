@@ -22,14 +22,14 @@ engine.displayWorld(world, world.getUser());
 ## The user
 
 - Built from the world definition `user`: `position`, `yaw`, `pitch`, `maxEnergy`, `height`, `eyeRatio`, and optionally `radius`, `gravity`, `maxJumpVelocity`, `maxSlopeAngle`, `moveSpeed`, `runSpeed`, `stepHeight`, `voidKillY`, `fallSafeFactor`, `fallMaxFactor`. Defaults: radius 0.2, gravity 15, jump velocity 5, max fall speed 20, slope 45°, step height 0.25; each has a `set...` method that returns the user.
-- Gravity is stronger while falling (`setApexGravityBoost`, 0.8); a fall above `fallSafeFactor` heights (2.5) hurts, up to the whole energy at `fallMaxFactor` (10); below `voidKillY` the user dies.
+- Gravity is stronger while falling (`setApexGravityBoost`, 0.8); a fall above `fallSafeFactor` heights (2.5) hurts, up to the whole energy at `fallMaxFactor` (10), unless `setFallDamage(false)`; below `voidKillY` the user dies.
 - Jump: on the press, on the ground or within the coyote time (100 ms); a press just before landing is kept 150 ms; releasing while rising halves the speed. `applyVerticalImpulse(v)` sets the vertical speed (m/s, up) like a jump.
 - Crouch: the height shrinks to `crouchRatio` (0.55) at `crouchSpeed` (4), the speed drops by up to 40%, and the user stands back only when the ceiling allows.
 - Step height: a step no higher than `stepHeight` is climbed or stepped down at once, the camera gliding over it (`getStepViewOffset()`); a floor steeper than `maxSlopeAngle` is not ground.
 
 ## Collision and the spatial grid
 
-- On `world.getCollision()`: `getFloor(x, z, r, maxY)`, `getFloorNormal(...)`, `getFloorInfo(...)` (`{y, instance}`), `getCeiling(x, z, r, headY)`; `raycast(ox, oy, oz, dx, dy, dz, maxDist, {floors, ceilings, dynamic})` returns `{point, dist, normal, tri}` or `null`.
+- On `world.getCollision()`: `getFloor(x, z, r, maxY)`, `getFloorNormal(...)`, `getFloorInfo(...)` (`{y, instance}`), `getCeiling(x, z, r, headY)`; `raycast(ox, oy, oz, dx, dy, dz, maxDist, {floors, ceilings, dynamic, includeShotPassable})` (walls always) returns `{point, dist, normal, tri}` or `null`.
 - The static geometry (the map, and instances whose `collisionShape` is `static`, their object read without the instance transform) is indexed once per world in a uniform XZ grid (`SpatialGrid`): a query only tests the triangles of the cells it touches.
 - Other shapes: `none` (default), `box` (a square blocker, `syncBoxFor` after moving it), or any other value such as `faces`: a dynamic mover, its triangles moved each turn and kept on a linear scan.
 

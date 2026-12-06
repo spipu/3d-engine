@@ -13,11 +13,11 @@ Everything a scene uses goes through the global `loader` (one `Loader` object), 
 ## Sub-loaders
 
 - Shared by all but the world loader (`abstractLoader.js`): `load(url)` returns the entity id; a URL already loaded returns the same id (the objects loader always loads a fresh one).
-- `loadByCode(code, url)` also registers a name, and throws if the code is taken; `loadFromData(code, data)` builds from memory (`code` may be `null`) and returns the id (interactions take one argument, see below).
-- `spawnFromData(code, data)` is the runtime version: it finalizes only this entity, with no global check and no world collision rebuild.
+- `loadByCode(code, url)` also registers a name (it returns nothing), and throws if the code is taken or the URL already has another code; `loadFromData(code, data)` builds from memory (`code` may be `null`) and returns the id (interactions take one argument, see below).
+- `spawnFromData(code, data)` (not on interactions) is the runtime version: it finalizes only this entity, with no global check and no world collision rebuild.
 - `get(id)`, `getAll()`, `getByCode(code)` throw while loading; `getByCode` throws on an unknown code, `idByCode(code)` returns `null`.
 - Textures: an `ImageData`.
-- Objects: `{textures, points, faces, tint?}`, a texture entry being a URL or a loaded texture id; `loadBillboardFromData(code, data)` adds a billboard.
+- Objects: `{textures?, points, faces, tint?}`, a texture entry being a URL or a loaded texture id; `loadBillboardFromData(code, data)` adds a billboard.
 - Instances: the data of `Instance.populate` (`object` is a loader id or a URL); a `data.code` is registered as a code too.
 - Interactions: `loadFromData(interaction)` takes one built `AbstractInteraction`; by URL, the script must call `loader.interactions().register(interaction)`.
 - World: `load(url)` reads a JSON (user, background, sky, lights, `map`, `instances`, `interactions`) and loads the map as code `map`; `loadFromData(definition)` needs the map (code `map`), instances and interactions already loaded. `get()` returns the `World`.
