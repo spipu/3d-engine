@@ -13,9 +13,9 @@ What the engine draws and animates: `Object3d` holds a mesh, `Instance` places a
 
 ## Instance
 - Loaded from an `.instance.json` (listed in the world) or `loader.instances().loadFromData(code, data)`; `data.object` is an object URL or id; `position`, and `rotation` in degrees.
-- `keyframes: [{t, translate, rotate}]`: `t` in seconds, `translate` and `rotate` added to `position` and `rotation`, interpolated linearly; `loop`, `onlyOnce`, `autoStart` (start once at load).
+- `keyframes: [{t, translate, rotate}]`: `t` in seconds, interpolated linearly; `translate` then `rotate` (degrees) apply after `position` and `rotation`, so in the turned frame of the instance; `loop`, `onlyOnce`, `autoStart` (start once at load).
 - `trigger`: `'none'`, `'always'`, `'proximity'` or `'action'` (use button), within `interactionRadius` (`always` starts whenever idle), shape `interactionShape` `'sphere'` (default), `'planar'` or `'cylinder'`; `addTriggerCondition(fn)` adds a test `fn(user)` that must return `true` for `proximity` and `action`.
-- `collisionShape`: `'none'` (default), `'faces'` or `'box'`; `damage: {radius, delta, type}` hurts users in range (`type: 'direct'` once per entry, else `delta` per second).
+- `collisionShape`: `'none'` (default), `'faces'` (its faces, moving with it), `'static'` (its faces, never moved) or `'box'`; `damage: {radius, delta, type}` hurts users in range (`type: 'direct'` once per entry, else `delta` per second).
 - Cycles: `keyframeVariants` maps a name to `{keyframes, onlyOnce?, loop?, nextDefaultVariant?}`, `defaultVariant` picks the one used by triggers; `start(variant)` returns whether it was taken (`false` while playing, or when the new cycle's first keyframe is not the current pose).
 - Control: `startReverse(timeScale = 1)`, `pause()` (a later `start()` resumes), `stop()`; hooks `setOnStart(fn)`, `setOnComplete(fn)`, `setOnMotionChange(fn(dir))`.
 - Moves and draw-time settings: `translate(dx, dy, dz)`, `placeAt(x, y, z)`, `setRotation([x, y, z])`, `setRenderOffset(dx, dy, dz)`, `setRenderLight(factor)`; `loader.instances().scheduleRemoval(instance)` removes it at the end of the turn.

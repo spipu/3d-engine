@@ -12,7 +12,7 @@ Three global pieces keep the data of a PWA: a versioned IndexedDB wrapper, persi
 - `new AppDatabase(schema)`, then `await open()`, which throws without IndexedDB. `setOnBlocked(cb)` fires while other tabs keep the old version open. `setOnClosed(cb)` fires once another tab has opened a newer version.
 - Reads: `get(store, key)` and `getByIndex(store, index, value)` return null when nothing is found. `getAll(store)` and `getAllByIndex(store, index, value)` return lists.
 - Writes, each in one transaction: `put(store, record)`, `delete(store, key)`, `clear(store)`, `putMulti([{storeName, record}])`, `deleteMulti([{storeName, key}])` and `writeMulti(records, keys)`.
-- `insert(store, record, linked)` adds the record under a new id. `upsert(store, uniqueIndex, record, linked)` writes over the record the unique index finds, or under a new id. Both return the id. The optional linked records `[{storeName, record}]` are stored under the same id.
+- `insert(store, record, linked = [])` adds the record under a new id. `upsert(store, uniqueIndex, record, linked = [])` writes over the record the unique index finds, or under a new id. Both return the id. The optional linked records `[{storeName, record}]` are stored under the same id.
 - `AppDatabase.requestPersistentStorage()` asks the browser not to evict this origin. Call it on a user action. It returns `Promise<boolean>`.
 
 ```js
@@ -29,13 +29,13 @@ appTranslator.setLanguage(settings.get('display.language'));
 - `new AppSettings(definitions, store, keyIndex)`, or a subclass, stores `{key, value}` rows. `init(database)` loads them. If storage fails, the defaults are kept.
 - A definition is `{key, nameCode, type, default, …}`. Types: `bool`; `list` with `values: [{code, label | labelCode | format}]` (format `percent`, `number` or `minutes`); `text` with `charset` and `maxLength` (the value is uppercased).
 - Control bindings have an `action`. Their types are `char` (a key code, `''` for none), `padButton` (an index, null for none) and `padAxis` (`'+3'`, `'-3'` for inverted, `'none'`). `bind(def, value)` takes the control away from every other action. `applyBindings(keyboard, gamepad)` passes the bindings to the inputs.
-- `get(key)` reads a value. `set(key, value)` saves in the background. Also: `getPercent(key)`, `getListLabel(def)`, `nextListValue(def, dir)`, `getDefinitions(prefix)`, `getDefinition(key)`, and `resetAll()`, which clears the whole store.
+- `get(key)` reads a value. `set(key, value)` saves in the background. Also: `getPercent(key)`, `getListLabel(def)`, `nextListValue(def, direction = 1)`, `getDefinitions(prefix)`, `getDefinition(key)`, and `resetAll()`, which clears the whole store.
 - On load, a stored value that its definition refuses is repaired: a text is cleaned, anything else goes back to the default. A subclass adds types by overriding `isValidValue(def, value)`.
 
 ## Translator
 
 - `appTranslator` is global. `addCatalog({code: {fr: '…', en: '…'}})`, `setLanguage(lang)` and `setFallbackLanguage(lang)` can be chained.
-- `get(code, params)` fills `{name}` placeholders from `params`. An unknown code returns the code itself. A missing language uses the fallback. Each problem is logged once.
+- `get(code, params = null)` fills `{name}` placeholders from `params`; a missing parameter keeps its `{name}`. An unknown code returns the code itself. A missing language uses the fallback. Each problem is logged once.
 - `has(code)` and `getLanguage()`. `getLocale()` gives the locale for `Intl`: `en-GB`, `fr-FR`, `it-IT`, `es-ES`, or the bare code.
 
 ## Files

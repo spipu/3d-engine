@@ -12,8 +12,8 @@ Everything a scene uses goes through the global `loader` (one `Loader` object), 
 
 ## Sub-loaders
 
-- `load(url)` returns the entity id; a URL already loaded returns the same id (the objects loader always loads a fresh one).
-- `loadByCode(code, url)` also registers a name, and throws if the code is taken; `loadFromData(code, data)` builds from memory (`code` may be `null`) and returns the id.
+- Shared by all but the world loader (`abstractLoader.js`): `load(url)` returns the entity id; a URL already loaded returns the same id (the objects loader always loads a fresh one).
+- `loadByCode(code, url)` also registers a name, and throws if the code is taken; `loadFromData(code, data)` builds from memory (`code` may be `null`) and returns the id (interactions take one argument, see below).
 - `spawnFromData(code, data)` is the runtime version: it finalizes only this entity, with no global check and no world collision rebuild.
 - `get(id)`, `getAll()`, `getByCode(code)` throw while loading; `getByCode` throws on an unknown code, `idByCode(code)` returns `null`.
 - Textures: an `ImageData`.

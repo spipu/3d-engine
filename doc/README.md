@@ -16,7 +16,7 @@ How to use the Spipu3D engine and the PWA core of this repository, one file per 
 - [Physics](./physics.md) — FPS physics: users, collision, gravity, jump, crouch, moving platforms, forces.
 - [Input](./input.md) — keyboard, mouse, gamepad, touch pad and swipes, the `Inputs` layer and the command sampler.
 - [Interactions](./interactions.md) — switches and other interactions attached to instances.
-- [Sound](./sound.md) — audio buses, samples, tone synthesis, effects and music players.
+- [Sound](./sound.md) — audio buses, samples, tone synthesis, the effect player and the music player.
 - [HUD](./hud.md) — HUD bases: debug overlay and screen flash.
 
 ## PWA core

@@ -17,7 +17,7 @@ All sound goes through one shared AudioContext with two volume buses, music and 
 - `SoundSynth.tone(params)` builds a struck tone in that format: `frequency`, `durationMs`, `decayMs`, optional `gain` (output peak, 1), `attackMs` (2), `rate` (44100), `pitchDrop` (end frequency factor, 1 = none), `harmonics` `[{ratio, gain, decayMul}]` (`decayMul` 1 by default; one partial `{ratio: 1, gain: 1}` without it).
 - `new SoundEffectPlayer(soundEngine, bus = null)` plays on the effects bus or the given one, 64 channels at most (`setMaxChannels(count)`).
 - `play(sample, options)` returns `{setGain, setPan, stop, isPlaying}`, or null when refused. Options: `gain`, `pan`, `pitch`, `loop`, `ui`, `key`, `origin` `[x, y, z]`, `limit` / `limitRange`, `singular`, `replaceKey`.
-- Start rules: a `replaceKey` stops the sound playing on it, `ui` or not; `singular` refuses a second copy of its `key` and `limit` caps the copies of a `key` within `limitRange` (a `singular` start ignores `limit`; both rules apply only to a sound with a `key` and are skipped for `ui` sounds); at the channel cap the quietest positional channel is dropped, and with none a non-ui start is refused.
+- Start rules: a `replaceKey` stops the sound playing on it, `ui` or not; `singular` refuses a second copy of its `key` and `limit` caps the copies of a `key` within `limitRange` (a `singular` start ignores `limit`; both rules apply only to a sound with a `key` and are skipped for `ui` sounds); at the channel cap the quietest positional non-ui channel is dropped, and with none a non-ui start is refused.
 - `setPaused(bool)` freezes the non-ui channels where they are and refuses new non-ui starts; `stopAll(uiToo = true)`.
 
 ```javascript

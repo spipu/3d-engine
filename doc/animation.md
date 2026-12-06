@@ -2,7 +2,7 @@
 
 [← Documentation](./README.md)
 
-Skeletal animation plays the clips of an `AnimatedModel` (see [Models](./models.md)) on a character: an `AnimatedInstance` holds its pose, its `AnimationPlayer` and the objects it handles. The game calls it at each frame; the engine imposes no loop, and nothing is allocated per frame.
+Skeletal animation plays the clips of an `AnimatedModel` (see [Models](./models.md)) on a character: an `AnimatedInstance` holds its pose, its `AnimationPlayer` and the objects it handles. The game calls it at each frame; the engine imposes no loop, and the player allocates nothing per frame.
 
 ## Usage
 
@@ -12,10 +12,10 @@ const model     = loader.animatedModels().getByCode('character');            // 
 const character = new AnimatedInstance(model).bind();
 character.getPlayer().setRootMotion(model.getSkeleton().indexOf('pelvis'));
 character.getPlayer().crossFadeTo(model.getClip('walk'), 0.25, {loop: true});  // at each frame: when the clip changes
-character.place(character.getInstance().getPosition(), [0, heading, 0]);
+character.place(character.getInstance().getPosition(), [0, heading, 0]);  // heading in degrees
 character.update(dt, events);                     // dt in seconds, events: an array kept between frames
 character.applyRootMotion();
-engine.drawInstance(character.getInstance());
+engine.drawInstance(character.getInstance());     // between drawInit() and drawFinish()
 ```
 
 ## Skeleton, pose and clips
