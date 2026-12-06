@@ -15,18 +15,73 @@ This repository is the **reference** of both libraries: they are changed here fi
 
 The application itself (`index.html`) is a PWA built on that core, driven by mouse, keyboard, gamepad or touch: **Examples**, **Options** in tabs (display: language and renderer of every example; controls of every device; saved in the browser) and **About**. Every example runs inside it like a level, its files cached with the rest for offline use; Escape, the gamepad's Start or the menu button of the touch pad brings the menu back.
 
-| Example | Description |
-|---|---|
-| Still render | The Lotus F1, no interaction |
-| Objects | A list of objects, then the object alone, turned by the mouse, a finger or the movement stick |
-| Lights | Coloured light sources shown by glowing balls (bloom with WebGL) — move them around |
-| Van | Drive the van |
-| Labyrinth | First-person navigation inside a 3D labyrinth, FPS physics |
-| Animation | A skeletal character read from glTF walking on an endless ground, the camera behind it: up walks, down walks back, left / right side-step, turn while walking, the walking pace following the stick, and run forward with the run control, the run cycle taking over past twice the walking pace (arrow keys or movement stick); motion capture from the [CMU Graphics Lab Motion Capture Database](http://mocap.cs.cmu.edu) (funded by NSF EIA-0196217) |
-| Network bench | Devices pair by QR code (or two tabs in loopback), link over WebRTC, measure their ping and exchange chunked bursts |
-| Network game | The main drives the van through the synchronous turn cycle (a state to every sub, a command back from each, then the next turn), every paired sub watches it live with its ping and the turn rate |
-
 The 3D examples run in a 16:9 letterboxed fullscreen and take keyboard, gamepad or touch pad; the network ones keep their own diagnostic page, with a Menu button. Their objects (cube, sphere, lotus, van…), the animated character (`models/`) and the labyrinth world live in `website/assets/`.
+
+The keys below are the defaults; every one of them can be remapped in *Options › Controls*, except the arrow keys of Animation.
+
+### Still render
+
+The Lotus F1, still, under two coloured lights.
+
+**Controls:** none.
+
+![Still render](doc/example-still-render.jpg)
+
+### Objects
+
+A list of objects, then the chosen object alone, turned around.
+
+**Controls:** the list with the mouse, the keyboard, a gamepad or a finger; the object turned by dragging the mouse or a finger, or with **W A S D**, the left stick or the touch movement stick.
+
+![Objects](doc/example-objects.jpg)
+
+### Lights
+
+Three coloured lights circling over the ground, each shown by a small glowing ball (haloed by the bloom with the WebGL renderer).
+
+**Controls:** **W / S** raise or lower the lights, **A / D** widen or narrow their circle; the left stick or the touch movement stick does the same.
+
+![Lights](doc/example-lights.jpg)
+
+### Van
+
+Drive the van over a lit ground, the camera fixed above.
+
+**Controls:** **W / S** forward and backward, **A / D** steer (reversed when backing up, like a car); the left stick or the touch movement stick does the same.
+
+![Van](doc/example-van.jpg)
+
+### Labyrinth
+
+First-person navigation inside a 3D labyrinth, with the FPS physics of the engine.
+
+**Controls:** **W A S D** move, the mouse looks around (click to capture it) or **I J K L**, **Space** jumps, **C** crouches, **E** acts, **Left Shift** runs; on a gamepad the left stick moves, the right stick looks, Circle jumps, Cross crouches, Triangle acts, L3 runs; the touch pad has a movement stick, an aim area and jump, crouch and action buttons.
+
+![Labyrinth](doc/example-labyrinth.jpg)
+
+### Animation
+
+A skeletal character read from glTF walking on an endless ground, the camera behind it: up walks, down walks back, left / right side-step, turn while walking, the walking pace following the stick, and run forward with the run control, the run cycle taking over past twice the walking pace; motion capture from the [CMU Graphics Lab Motion Capture Database](http://mocap.cs.cmu.edu) (funded by NSF EIA-0196217).
+
+**Controls:** the arrow keys or **W A S D**, **Left Shift** to run; the left stick, whose deflection sets the pace, L3 to run; the touch movement stick and its run button.
+
+![Animation](doc/example-animation.jpg)
+
+### Network bench
+
+Devices pair by QR code (or two tabs in loopback), link over WebRTC, measure their ping and exchange chunked bursts.
+
+**Controls:** the buttons of its page, with the mouse or a finger; the camera reads the QR codes.
+
+![Network bench](doc/example-network-bench.jpg)
+
+### Network game
+
+The main drives the van through the synchronous turn cycle (a state to every sub, a command back from each, then the next turn), every paired sub watches it live with its ping and the turn rate.
+
+**Controls:** pairing with the buttons of its page; the main drives the van like in the Van example, the subs only watch.
+
+![Network game](doc/example-network-game.jpg)
 
 ## How to install
 
@@ -70,7 +125,7 @@ The engine and the PWA core are documented in [./doc/](./doc/README.md).
 
 ```
 bench/                        Checks run in Node: bootstrap definitions, animation primitives, bloom, swipes
-doc/                          Documentation of the engine and the PWA core, one file per subject, and the screenshot shown in this README
+doc/                          Documentation of the engine and the PWA core, one file per subject, and the screenshots shown in this README
 website/                      The showcase, served as it is
 ├── assets/                   The examples' objects, models, textures and world
 ├── css/                      Shell, showcase menu theme, network examples' page; webapp/: the structure of the generic menus
