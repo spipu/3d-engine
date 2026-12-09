@@ -13,7 +13,7 @@ This repository is the **reference** of both libraries: they are changed here fi
 - `website/js/engine/` — **Spipu3D**, the 3D engine.
 - `website/js/webapp/` and `website/css/webapp/` — the **PWA core**: bootstrap and versions, offline cache, storage, settings, translations, input devices, menu building blocks, network, QR codes.
 
-The application itself (`index.html`) is a PWA built on that core, driven by mouse, keyboard, gamepad or touch: **Examples**, **Options** in tabs (display: language and renderer of every example; controls of every device; saved in the browser) and **About**. Every example runs inside it like a level, its files cached with the rest for offline use; Escape, the gamepad's Start or the menu button of the touch pad brings the menu back.
+The application itself (`index.html`) is a PWA built on that core, driven by mouse, keyboard, gamepad or touch: **Examples**, **Options** in tabs (display: language and renderer of every example; controls of every device; saved in the browser) and **About**. Every example runs inside it like a level, its files cached with the rest for offline use; Escape, Options (button 9) on the gamepad or the menu button of the touch pad brings the menu back.
 
 The 3D examples run in a 16:9 letterboxed fullscreen and take keyboard, gamepad or touch pad; the network ones keep their own diagnostic page, with a Menu button. Their objects (cube, sphere, lotus, van…), the animated character (`models/`) and the labyrinth world live in `website/assets/`.
 
@@ -55,7 +55,7 @@ Drive the van over a lit ground, the camera fixed above.
 
 First-person navigation inside a 3D labyrinth, with the FPS physics of the engine.
 
-**Controls:** **W A S D** move, the mouse looks around (click to capture it) or **I J K L**, **Space** jumps, **C** crouches, **E** acts, **Left Shift** runs; on a gamepad the left stick moves, the right stick looks, Circle jumps, Cross crouches, Triangle acts, L3 runs; the touch pad has a movement stick, an aim area and jump, crouch and action buttons.
+**Controls:** **W A S D** move, the mouse looks around (click to capture it) or **I J K L**, **Space** jumps, **C** crouches, **E** acts, **Left Shift** runs; on a gamepad the left stick moves, the right stick looks, Circle (button 1) jumps, Cross (button 0) crouches, Triangle (button 3) acts, L3 (button 10) runs; the touch pad has a movement stick, an aim area and jump, crouch and action buttons.
 
 ![Labyrinth](doc/example-labyrinth.jpg)
 
@@ -63,7 +63,7 @@ First-person navigation inside a 3D labyrinth, with the FPS physics of the engin
 
 A skeletal character read from glTF walking on an endless ground, the camera behind it: up walks, down walks back, left / right side-step, turn while walking, the walking pace following the stick, and run forward with the run control, the run cycle taking over past twice the walking pace; motion capture from the [CMU Graphics Lab Motion Capture Database](http://mocap.cs.cmu.edu) (funded by NSF EIA-0196217).
 
-**Controls:** the arrow keys or **W A S D**, **Left Shift** to run; the left stick, whose deflection sets the pace, L3 to run; the touch movement stick and its run button.
+**Controls:** the arrow keys or **W A S D**, **Left Shift** to run; the left stick, whose deflection sets the pace, L3 (button 10) to run; the touch movement stick and its run button.
 
 ![Animation](doc/example-animation.jpg)
 
