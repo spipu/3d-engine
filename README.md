@@ -93,7 +93,7 @@ Worth doing on mobile, where the browser bars otherwise eat the screen. There is
 
 ## Run it locally
 
-A modern browser (Chrome, Firefox, Edge) and any static HTTP server — no build step, nothing server side:
+A modern browser (Chrome, Firefox, Edge) and any static HTTP server (Apache, Nginx, `python3 -m http.server`) — no build step, nothing server side:
 
 ```bash
 python3 -m http.server 8084 --directory website
