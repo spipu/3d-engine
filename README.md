@@ -8,7 +8,7 @@ A 3D engine and a PWA core in pure JavaScript — no framework, no build step, n
 
 ## Description
 
-This repository is the **reference** of both libraries: they are changed here first, then copied unchanged into the projects that use them ([Spipu-Doom](https://github.com/spipu/doom-js), Spipu-Racing and the other Spipu PWAs, which carry the whole or part of `js/webapp/`). A project never adapts a copy of its own.
+This repository is the **reference** of both libraries: they are changed here first, then copied unchanged into the projects that use them ([Spipu-Doom](https://github.com/spipu/doom-js), [Spipu-Racing](https://github.com/spipu/racing), [Light Lane](https://github.com/spipu/light-lane), and the other Spipu PWAs, which carry the whole or part of `js/webapp/`). A project never adapts a copy of its own.
 
 - `website/js/engine/` — **Spipu3D**, the 3D engine.
 - `website/js/webapp/` and `website/css/webapp/` — the **PWA core**: bootstrap and versions, offline cache, storage, settings, translations, input devices, menu building blocks, network, QR codes.
