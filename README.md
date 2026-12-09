@@ -4,7 +4,7 @@ A 3D engine and a PWA core in pure JavaScript — no framework, no build step, n
 
 **See it: [test.spipu.net](https://test.spipu.net/)**
 
-![The main menu](doc/menu.jpg)
+![The main menu](doc/screenshot-menu.jpg)
 
 ## Description
 
@@ -25,7 +25,7 @@ The Lotus F1, still, under two coloured lights.
 
 **Controls:** none.
 
-![Still render](doc/example-still-render.jpg)
+![Still render](doc/screenshot-example-still-render.jpg)
 
 ### Objects
 
@@ -33,7 +33,7 @@ A list of objects, then the chosen object alone, turned around.
 
 **Controls:** the list with the mouse, the keyboard, a gamepad or a finger; the object turned by dragging the mouse or a finger, or with **W A S D**, the left stick or the touch movement stick.
 
-![Objects](doc/example-objects.jpg)
+![Objects](doc/screenshot-example-objects.jpg)
 
 ### Lights
 
@@ -41,7 +41,7 @@ Three coloured lights circling over the ground, each shown by a small glowing ba
 
 **Controls:** **W / S** raise or lower the lights, **A / D** widen or narrow their circle; the left stick or the touch movement stick does the same.
 
-![Lights](doc/example-lights.jpg)
+![Lights](doc/screenshot-example-lights.jpg)
 
 ### Van
 
@@ -49,7 +49,7 @@ Drive the van over a lit ground, the camera fixed above.
 
 **Controls:** **W / S** forward and backward, **A / D** steer (reversed when backing up, like a car); the left stick or the touch movement stick does the same.
 
-![Van](doc/example-van.jpg)
+![Van](doc/screenshot-example-van.jpg)
 
 ### Labyrinth
 
@@ -57,7 +57,7 @@ First-person navigation inside a 3D labyrinth, with the FPS physics of the engin
 
 **Controls:** **W A S D** move, the mouse looks around (click to capture it) or **I J K L**, **Space** jumps, **C** crouches, **E** acts, **Left Shift** runs; on a gamepad the left stick moves, the right stick looks, Circle (button 1) jumps, Cross (button 0) crouches, Triangle (button 3) acts, L3 (button 10) runs; the touch pad has a movement stick, an aim area and jump, crouch and action buttons.
 
-![Labyrinth](doc/example-labyrinth.jpg)
+![Labyrinth](doc/screenshot-example-labyrinth.jpg)
 
 ### Animation
 
@@ -65,7 +65,7 @@ A skeletal character read from glTF walking on an endless ground, the camera beh
 
 **Controls:** the arrow keys or **W A S D**, **Left Shift** to run; the left stick, whose deflection sets the pace, L3 (button 10) to run; the touch movement stick and its run button.
 
-![Animation](doc/example-animation.jpg)
+![Animation](doc/screenshot-example-animation.jpg)
 
 ### Network bench
 
@@ -73,7 +73,7 @@ Devices pair by QR code (or two tabs in loopback), link over WebRTC, measure the
 
 **Controls:** the buttons of its page, with the mouse or a finger; the camera reads the QR codes.
 
-![Network bench](doc/example-network-bench.jpg)
+![Network bench](doc/screenshot-example-network-bench.jpg)
 
 ### Network game
 
@@ -81,7 +81,7 @@ The main drives the van through the synchronous turn cycle (a state to every sub
 
 **Controls:** pairing with the buttons of its page; the main drives the van like in the Van example, the subs only watch.
 
-![Network game](doc/example-network-game.jpg)
+![Network game](doc/screenshot-example-network-game.jpg)
 
 ## How to install
 
