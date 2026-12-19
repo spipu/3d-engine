@@ -1,5 +1,5 @@
 {
-    "version": "v1.0102",
+    "version": "v1.0103",
     "files": {
         "assets": [
             "/lib/libadlmidi/libadlmidi.dosbox.slim.processor.js",
